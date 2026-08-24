@@ -1,0 +1,2261 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ネットワーク基礎 問題集 150問</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --bg-main: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-sub: #475569;
+            --border: #e2e8f0;
+            --success: #16a34a;
+            --success-bg: #f0fdf4;
+            --error: #dc2626;
+            --error-bg: #fef2f2;
+            --accent: #d97706;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 20px 10px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 20px;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+        }
+
+        .sub-title {
+            color: var(--text-sub);
+            font-size: 0.95rem;
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        /* 設定・メニュー画面 */
+        .mode-selection {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        @media (min-width: 640px) {
+            .mode-selection {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .card-button {
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            padding: 18px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: #fff;
+            text-align: left;
+        }
+
+        .card-button:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12);
+        }
+
+        .card-button.selected {
+            border-color: var(--primary);
+            background-color: #eff6ff;
+        }
+
+        .card-button h3 {
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+            color: var(--primary-dark);
+        }
+
+        .card-button p {
+            font-size: 0.85rem;
+            color: var(--text-sub);
+        }
+
+        .option-group {
+            margin-bottom: 20px;
+            padding: 16px;
+            background: #f1f5f9;
+            border-radius: 8px;
+        }
+
+        .option-group h4 {
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+
+        .radio-options label {
+            display: inline-flex;
+            align-items: center;
+            margin-right: 18px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .radio-options input {
+            margin-right: 6px;
+        }
+
+        .btn-main {
+            background-color: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 14px 28px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s;
+        }
+
+        .btn-main:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* クイズ画面 */
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            font-weight: bold;
+            color: var(--text-sub);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            background: #e0e7ff;
+            color: #3730a3;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 8px;
+            background: var(--border);
+            border-radius: 4px;
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .question-box {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            white-space: pre-wrap;
+        }
+
+        .choices {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .choice-btn {
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            padding: 14px 18px;
+            text-align: left;
+            background: #fff;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .choice-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            background-color: #f8fafc;
+        }
+
+        .choice-btn .prefix {
+            font-weight: bold;
+            margin-right: 12px;
+            color: var(--text-sub);
+        }
+
+        .choice-btn.correct {
+            border-color: var(--success);
+            background-color: var(--success-bg);
+            color: #14532d;
+            font-weight: 600;
+        }
+
+        .choice-btn.wrong {
+            border-color: var(--error);
+            background-color: var(--error-bg);
+            color: #7f1d1d;
+        }
+
+        .explanation-box {
+            display: none;
+            padding: 18px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            background: #f8fafc;
+            border-left: 5px solid var(--primary);
+        }
+
+        .explanation-box.show {
+            display: block;
+        }
+
+        .explanation-box h4 {
+            margin-bottom: 6px;
+            font-size: 1.05rem;
+        }
+
+        .explanation-box p {
+            font-size: 0.95rem;
+            color: var(--text-main);
+        }
+
+        .quiz-actions {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        /* 結果画面 */
+        .result-summary {
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 2px solid var(--border);
+            margin-bottom: 24px;
+        }
+
+        .score-circle {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: #eff6ff;
+            border: 6px solid var(--primary);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 16px;
+        }
+
+        .score-number {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: var(--primary-dark);
+            line-height: 1;
+        }
+
+        .score-total {
+            font-size: 0.9rem;
+            color: var(--text-sub);
+        }
+
+        .category-breakdown {
+            margin-bottom: 24px;
+        }
+
+        .category-score-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.95rem;
+        }
+
+        .review-section {
+            margin-top: 30px;
+        }
+
+        .review-filter {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .filter-btn {
+            padding: 6px 14px;
+            border: 1px solid var(--border);
+            background: #fff;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .review-card {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+            background: #fff;
+        }
+
+        .review-card.is-correct {
+            border-left: 4px solid var(--success);
+        }
+
+        .review-card.is-wrong {
+            border-left: 4px solid var(--error);
+        }
+
+        .review-q {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .review-ans {
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+        }
+
+        .review-exp {
+            font-size: 0.85rem;
+            color: var(--text-sub);
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px dashed var(--border);
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .btn-sec {
+            background-color: #64748b;
+            color: #fff;
+            border: none;
+            padding: 14px 28px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            flex: 1;
+            text-align: center;
+        }
+
+        .btn-sec:hover {
+            background-color: #475569;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>ネットワーク基礎 問題集</h1>
+        <div class="sub-title">初心者向け・ネットワーク基礎知識 全150問 徹底解説付き</div>
+    </header>
+
+    <!-- 1. メニュー・モード選択画面 -->
+    <div id="screen-menu" class="screen active">
+        <h2 style="margin-bottom: 16px; font-size: 1.3rem;">演習モードを選択してください</h2>
+        
+        <div class="mode-selection">
+            <div class="card-button selected" onclick="selectCategory(-1, this)">
+                <h3>全分野シャッフル（150問）</h3>
+                <p>全5分野からランダムで出題します。基礎知識の総復習に最適です。</p>
+            </div>
+            <div class="card-button" onclick="selectCategory(0, this)">
+                <h3>1. NW基礎（30問）</h3>
+                <p>OSI参照モデル、TCP/IPモデル、TCP/UDP、IPアドレス・MACアドレスの基本</p>
+            </div>
+            <div class="card-button" onclick="selectCategory(1, this)">
+                <h3>2. IPアドレスとサブネット（30問）</h3>
+                <p>クラス、プライベートアドレス、サブネットマスク、CIDR、簡単なサブネット計算</p>
+            </div>
+            <div class="card-button" onclick="selectCategory(2, this)">
+                <h3>3. イーサネット・スイッチング基礎（30問）</h3>
+                <p>スイッチの動作、VLAN、STP、ケーブル、デュプレックス等</p>
+            </div>
+            <div class="card-button" onclick="selectCategory(3, this)">
+                <h3>4. ルーティング基礎（30問）</h3>
+                <p>ルータの役割、静的/動的ルーティング、RIP・OSPF、TTL等</p>
+            </div>
+            <div class="card-button" onclick="selectCategory(4, this)">
+                <h3>5. ネットワークサービス基礎（30問）</h3>
+                <p>DNS、DHCP、NAT/NAPT、代表的なポート番号、VPN・QoSの基本</p>
+            </div>
+        </div>
+
+        <div class="option-group">
+            <h4>出題オプション</h4>
+            <div class="radio-options">
+                <strong>出題数:</strong>
+                <label><input type="radio" name="q-count" value="all" checked> 全問（選択モード内）</label>
+                <label><input type="radio" name="q-count" value="10"> 10問に絞る</label>
+                <label><input type="radio" name="q-count" value="20"> 20問に絞る</label>
+            </div>
+            <div class="radio-options" style="margin-top: 10px;">
+                <strong>選択肢の並び替え:</strong>
+                <label><input type="radio" name="shuffle-opts" value="true" checked> ランダム化する（推奨）</label>
+                <label><input type="radio" name="shuffle-opts" value="false"> 固定にする</label>
+            </div>
+        </div>
+
+        <button class="btn-main" onclick="startQuiz()">演習を開始する</button>
+    </div>
+
+    <!-- 2. クイズ実行画面 -->
+    <div id="screen-quiz" class="screen">
+        <div class="quiz-header">
+            <span id="quiz-cat-badge" class="badge">NW基礎</span>
+            <span id="quiz-progress-text">問題 1 / 30</span>
+        </div>
+        <div class="progress-bar-bg">
+            <div id="quiz-progress-fill" class="progress-bar-fill"></div>
+        </div>
+
+        <div id="quiz-question" class="question-box"></div>
+
+        <div id="quiz-choices" class="choices"></div>
+
+        <div id="quiz-explanation" class="explanation-box">
+            <h4 id="exp-title">正解！</h4>
+            <p id="exp-body"></p>
+        </div>
+
+        <div class="quiz-actions">
+            <button id="btn-next" class="btn-main" style="width: auto; padding: 12px 36px; display: none;" onclick="nextQuestion()">次の問題へ</button>
+        </div>
+    </div>
+
+    <!-- 3. 結果確認画面 -->
+    <div id="screen-result" class="screen">
+        <div class="result-summary">
+            <h2 style="margin-bottom: 16px;">演習結果</h2>
+            <div class="score-circle">
+                <span id="res-score-num" class="score-number">0</span>
+                <span id="res-score-total" class="score-total">/ 0問 正解</span>
+            </div>
+            <h3 id="res-eval-text" style="color: var(--primary-dark);">素晴らしい成果です！</h3>
+            <p id="res-pct-text" style="color: var(--text-sub); font-weight: bold; margin-top: 4px;">正答率: 0%</p>
+        </div>
+
+        <div class="category-breakdown">
+            <h3 style="margin-bottom: 12px; font-size: 1.1rem;">分野別正答率</h3>
+            <div id="cat-scores-list"></div>
+        </div>
+
+        <div class="review-section">
+            <h3 style="margin-bottom: 12px; font-size: 1.1rem;">問題と解説の振り返り</h3>
+            <div class="review-filter">
+                <button class="filter-btn active" onclick="filterReview('all', this)">すべて</button>
+                <button class="filter-btn" onclick="filterReview('wrong', this)">不正解のみ</button>
+                <button class="filter-btn" onclick="filterReview('correct', this)">正解のみ</button>
+            </div>
+            <div id="review-cards-container"></div>
+        </div>
+
+        <div class="action-btns">
+            <button class="btn-sec" onclick="showMenu()">メニューに戻る</button>
+            <button class="btn-main" style="flex: 1;" onclick="startQuiz()">もう一度解く</button>
+        </div>
+    </div>
+</div>
+
+<script>
+// ==========================================
+// 問題データ 150問 (各カテゴリ30問)
+// ネットワーク基礎知識のみ（初心者向け）
+// ==========================================
+const RAW_QUESTIONS = [
+    // -------------------------------------------------------------
+    // 【カテゴリ0: NW基礎（OSI参照モデル・TCP/IPの基本）】 (30問)
+    // -------------------------------------------------------------
+    {
+        cat: 0,
+        q: "OSI参照モデルは全部で何層で構成されるか。",
+        opts: ["7層", "4層", "5層", "6層"],
+        ans: 0,
+        exp: "OSI参照モデルは物理層からアプリケーション層まで7つの層で構成されます。"
+    },
+    {
+        cat: 0,
+        q: "OSI参照モデルの第1層（物理層）の役割として最も適切なものはどれか。",
+        opts: [
+            "ケーブルやコネクタなど、信号を電気的・光学的に伝送するための物理的な仕様を規定する。",
+            "IPアドレスに基づいて経路選択（ルーティング）を行う。",
+            "ポート番号によってアプリケーションを識別する。",
+            "文字コードやデータ形式の変換を行う。"
+        ],
+        ans: 0,
+        exp: "物理層はビット列を電気信号や光信号に変換して伝送する、ケーブルやコネクタの規格を扱う層です。"
+    },
+    {
+        cat: 0,
+        q: "OSI参照モデルの第2層（データリンク層）の役割はどれか。",
+        opts: [
+            "MACアドレスを用いて、隣接する機器間でのフレームの伝送や誤り制御を行う。",
+            "IPアドレスを用いてネットワーク間の経路選択を行う。",
+            "TCP/UDPによるプロセス間の通信を制御する。",
+            "アプリケーション同士のセッションを管理する。"
+        ],
+        ans: 0,
+        exp: "データリンク層はMACアドレスを使用し、同一ネットワーク内でのフレーム伝送や誤り検出を担当します。スイッチはこの層で動作します。"
+    },
+    {
+        cat: 0,
+        q: "OSI参照モデルの第3層（ネットワーク層）で使用される代表的なアドレスはどれか。",
+        opts: ["IPアドレス", "MACアドレス", "ポート番号", "ドメイン名"],
+        ans: 0,
+        exp: "ネットワーク層はIPアドレスを用いて異なるネットワーク間の経路選択（ルーティング）を行います。ルータはこの層で動作します。"
+    },
+    {
+        cat: 0,
+        q: "OSI参照モデルの第4層（トランスポート層）で用いられる代表的なプロトコルはどれか。",
+        opts: ["TCPおよびUDP", "IPおよびICMP", "HTTPおよびFTP", "Ethernetおよび PPP"],
+        ans: 0,
+        exp: "トランスポート層ではTCP（コネクション型）やUDP（コネクションレス型）が動作し、ポート番号でアプリケーションを識別します。"
+    },
+    {
+        cat: 0,
+        q: "OSI参照モデルにおいて、通信の暗号化や文字コードの変換など、データの表現形式を統一する役割を持つ層はどれか。",
+        opts: [
+            "プレゼンテーション層（第6層）",
+            "セッション層（第5層）",
+            "トランスポート層（第4層）",
+            "データリンク層（第2層）"
+        ],
+        ans: 0,
+        exp: "プレゼンテーション層はデータの表現形式（文字コード、圧縮、暗号化など）の変換を担当します。"
+    },
+    {
+        cat: 0,
+        q: "OSI参照モデルの第5層（セッション層）の主な役割はどれか。",
+        opts: [
+            "通信相手とのセッション（対話）の確立・維持・終了を管理する。",
+            "ビット列を物理信号に変換する。",
+            "MACアドレスを用いてフレームを転送する。",
+            "IPアドレスによる経路選択を行う。"
+        ],
+        ans: 0,
+        exp: "セッション層はアプリケーション間の対話（セッション）の開始・維持・終了を管理します。"
+    },
+    {
+        cat: 0,
+        q: "TCP/IPモデルは一般的に何層で構成されるか。",
+        opts: ["4層", "7層", "5層", "3層"],
+        ans: 0,
+        exp: "TCP/IPモデルは「ネットワークインタフェース層」「インターネット層」「トランスポート層」「アプリケーション層」の4層で構成されるのが一般的です。"
+    },
+    {
+        cat: 0,
+        q: "TCP/IPモデルの「インターネット層」は、OSI参照モデルのどの層に相当するか。",
+        opts: [
+            "ネットワーク層（第3層）",
+            "データリンク層（第2層）",
+            "トランスポート層（第4層）",
+            "アプリケーション層（第7層）"
+        ],
+        ans: 0,
+        exp: "TCP/IPモデルのインターネット層はOSI参照モデルのネットワーク層に相当し、IPによる経路選択を担います。"
+    },
+    {
+        cat: 0,
+        q: "データがアプリケーション層から物理層に向かって送信される際、各層でヘッダ等を付加していく処理を何と呼ぶか。",
+        opts: ["カプセル化", "非カプセル化（デカプセル化）", "ルーティング", "ネゴシエーション"],
+        ans: 0,
+        exp: "送信側は上位層から下位層へ進むにつれ各層のヘッダを付加していきます。この処理をカプセル化と呼びます。受信側では逆にヘッダを取り除くデカプセル化が行われます。"
+    },
+    {
+        cat: 0,
+        q: "トランスポート層で扱われるデータの単位（PDU）の名称として一般的に用いられるものはどれか。",
+        opts: [
+            "セグメント（TCP）／データグラム（UDP）",
+            "フレーム",
+            "パケット",
+            "ビット"
+        ],
+        ans: 0,
+        exp: "トランスポート層のデータ単位はTCPでは「セグメント」、UDPでは「データグラム」と呼ばれます。ネットワーク層は「パケット」、データリンク層は「フレーム」、物理層は「ビット」です。"
+    },
+    {
+        cat: 0,
+        q: "ネットワーク層のデータ単位（PDU）の名称はどれか。",
+        opts: ["パケット", "フレーム", "セグメント", "ビット"],
+        ans: 0,
+        exp: "ネットワーク層で扱われるデータの単位は「パケット」と呼ばれます。"
+    },
+    {
+        cat: 0,
+        q: "データリンク層のデータ単位（PDU）の名称はどれか。",
+        opts: ["フレーム", "パケット", "セグメント", "メッセージ"],
+        ans: 0,
+        exp: "データリンク層で扱われるデータの単位は「フレーム」と呼ばれます。"
+    },
+    {
+        cat: 0,
+        q: "LAN（Local Area Network）の説明として最も適切なものはどれか。",
+        opts: [
+            "同一建物内やキャンパス内など、限定された範囲で構築されるネットワークである。",
+            "地理的に離れた複数の拠点間を結ぶ広域のネットワークである。",
+            "インターネット全体を指す名称である。",
+            "無線通信のみで構成されるネットワークを指す。"
+        ],
+        ans: 0,
+        exp: "LANはオフィスや家庭など限られた範囲内に構築される比較的小規模なネットワークです。"
+    },
+    {
+        cat: 0,
+        q: "WAN（Wide Area Network）の説明として最も適切なものはどれか。",
+        opts: [
+            "地理的に離れた複数の拠点（LAN同士）を通信事業者の回線などで結ぶ広域ネットワークである。",
+            "1つの部屋の中だけで構成される小規模なネットワークである。",
+            "無線LANの規格の一つである。",
+            "スイッチのみで構成されるネットワークである。"
+        ],
+        ans: 0,
+        exp: "WANは地理的に離れた拠点間のLANを、通信事業者の提供する回線などを介して接続する広域ネットワークです。"
+    },
+    {
+        cat: 0,
+        q: "プロトコルの説明として最も適切なものはどれか。",
+        opts: [
+            "通信を行う機器同士がデータの形式や手順について取り決めた共通のルールである。",
+            "ネットワーク機器を接続するための物理的なケーブルの規格である。",
+            "IPアドレスを割り当てる管理団体の名称である。",
+            "ネットワークの利用料金体系のことである。"
+        ],
+        ans: 0,
+        exp: "プロトコルとは、異なる機器同士が通信を行うために定められた共通の約束事（規則）です。"
+    },
+    {
+        cat: 0,
+        q: "TCP（Transmission Control Protocol）の特徴として、最も適切なものはどれか。",
+        opts: [
+            "コネクション型のプロトコルであり、データの到達確認や再送制御を行う。",
+            "コネクションレス型のプロトコルであり、確認応答を行わない。",
+            "ポート番号を使用しない。",
+            "主に動画のリアルタイム配信のみに使用される。"
+        ],
+        ans: 0,
+        exp: "TCPはコネクション型のプロトコルで、3ウェイハンドシェイクによる接続確立、確認応答、再送制御などにより信頼性の高い通信を実現します。"
+    },
+    {
+        cat: 0,
+        q: "UDP（User Datagram Protocol）の特徴として、最も適切なものはどれか。",
+        opts: [
+            "コネクションレス型であり、確認応答や再送制御を行わないためオーバーヘッドが小さい。",
+            "コネクション型であり、3ウェイハンドシェイクを行う。",
+            "必ずデータの到達を保証する。",
+            "TCPよりもヘッダサイズが大きい。"
+        ],
+        ans: 0,
+        exp: "UDPはコネクションレス型で、確認応答や再送制御を行わないため処理が軽く、動画配信やDNS問い合わせなどに利用されます。"
+    },
+    {
+        cat: 0,
+        q: "TCPの3ウェイハンドシェイクにおいて、正しい順序はどれか。",
+        opts: ["SYN → SYN/ACK → ACK", "ACK → SYN → SYN/ACK", "SYN/ACK → SYN → ACK", "FIN → SYN → ACK"],
+        ans: 0,
+        exp: "クライアントがSYNを送信し、サーバーがSYN/ACKで応答、最後にクライアントがACKを返すことで接続が確立されます。"
+    },
+    {
+        cat: 0,
+        q: "TCPで接続を正常に終了する際に一般的に使用されるフラグはどれか。",
+        opts: ["FIN", "SYN", "URG", "PSH"],
+        ans: 0,
+        exp: "TCP接続の正常終了にはFIN（Finish）フラグが使用されます。異常終了の場合はRST（Reset）フラグが使われます。"
+    },
+    {
+        cat: 0,
+        q: "ポート番号のうち、「Well-known ポート」と呼ばれる範囲はどれか。",
+        opts: ["0～1023", "1024～49151", "49152～65535", "0～65535すべて"],
+        ans: 0,
+        exp: "0～1023番はWell-knownポートと呼ばれ、HTTP(80)やFTP(21)など標準的なサービスに割り当てられています。"
+    },
+    {
+        cat: 0,
+        q: "IPアドレス（IPv4）は何ビットで構成されるか。",
+        opts: ["32ビット", "48ビット", "64ビット", "128ビット"],
+        ans: 0,
+        exp: "IPv4アドレスは32ビットで構成され、8ビットずつ4つに区切ってドット区切りの10進数で表記されます。"
+    },
+    {
+        cat: 0,
+        q: "IPv4アドレスの表記方法として一般的なものはどれか。",
+        opts: [
+            "8ビットごとに区切った10進数をドットで結ぶ表記（例: 192.168.1.1）",
+            "16ビットごとに区切った16進数をコロンで結ぶ表記",
+            "6バイトの16進数表記",
+            "10桁の10進数のみの表記"
+        ],
+        ans: 0,
+        exp: "IPv4アドレスは32ビットを8ビットずつ4つのオクテットに分け、それぞれを10進数に変換してドットで区切って表記します。"
+    },
+    {
+        cat: 0,
+        q: "デフォルトゲートウェイの役割として最も適切なものはどれか。",
+        opts: [
+            "自ネットワーク外の宛先へ通信する際に、パケットを最初に送る中継先（ルータ）のアドレスである。",
+            "同一ネットワーク内の機器を識別するためのMACアドレスである。",
+            "DNSサーバーのアドレスである。",
+            "自機器のホスト名を示す情報である。"
+        ],
+        ans: 0,
+        exp: "デフォルトゲートウェイは、自分と異なるネットワーク宛の通信を行う際に最初にパケットを転送するルータのIPアドレスです。"
+    },
+    {
+        cat: 0,
+        q: "IPアドレスにおける「ネットワーク部」と「ホスト部」の説明として適切なものはどれか。",
+        opts: [
+            "ネットワーク部はどのネットワークに属するかを示し、ホスト部はそのネットワーク内の個々の機器を識別する。",
+            "ネットワーク部は機器固有の番号であり、ホスト部はネットワークの種類を示す。",
+            "ネットワーク部とホスト部はいずれもMACアドレスに含まれる要素である。",
+            "ホスト部は常に8ビット固定である。"
+        ],
+        ans: 0,
+        exp: "IPアドレスはサブネットマスクによって「ネットワーク部」と「ホスト部」に分けられ、ネットワーク部は所属ネットワーク、ホスト部は個々の機器を表します。"
+    },
+    {
+        cat: 0,
+        q: "同一ネットワーク内の全ての機器に対して一斉にデータを送信する通信方式はどれか。",
+        opts: ["ブロードキャスト", "ユニキャスト", "マルチキャスト", "エニーキャスト"],
+        ans: 0,
+        exp: "ブロードキャストは、同一ネットワーク（ブロードキャストドメイン）内の全ての機器に対して一斉送信を行う通信方式です。"
+    },
+    {
+        cat: 0,
+        q: "1対1の通信、すなわち送信元から特定の1台の宛先に対してデータを送る通信方式はどれか。",
+        opts: ["ユニキャスト", "ブロードキャスト", "マルチキャスト", "フラッディング"],
+        ans: 0,
+        exp: "ユニキャストは送信元1台から宛先1台への1対1通信です。最も一般的な通信形態です。"
+    },
+    {
+        cat: 0,
+        q: "ARP（Address Resolution Protocol）の役割として最も適切なものはどれか。",
+        opts: [
+            "IPアドレスから対応するMACアドレスを調べる。",
+            "MACアドレスから対応するIPアドレスを調べる。",
+            "ドメイン名からIPアドレスを調べる。",
+            "IPアドレスを自動的に割り当てる。"
+        ],
+        ans: 0,
+        exp: "ARPは同一ネットワーク内で、宛先のIPアドレスに対応するMACアドレスを問い合わせるためのプロトコルです。"
+    },
+    {
+        cat: 0,
+        q: "ping コマンドで使用される、ネットワーク層の制御・診断のためのプロトコルはどれか。",
+        opts: ["ICMP", "ARP", "DHCP", "DNS"],
+        ans: 0,
+        exp: "pingコマンドはICMP（Internet Control Message Protocol）のEcho RequestとEcho Replyを利用して、相手先への到達性を確認します。"
+    },
+    {
+        cat: 0,
+        q: "MACアドレスは一般的に何ビットで構成されるか。",
+        opts: ["48ビット", "32ビット", "24ビット", "64ビット"],
+        ans: 0,
+        exp: "MACアドレスは48ビット（6バイト）で構成され、通常16進数2桁ずつ6組（例: 00:1A:2B:3C:4D:5E）で表記されます。"
+    },
+
+    // -------------------------------------------------------------
+    // 【カテゴリ1: IPアドレスとサブネット】 (30問)
+    // -------------------------------------------------------------
+    {
+        cat: 1,
+        q: "クラスフルアドレッシングにおいて、クラスCのアドレス範囲はどれか（先頭オクテットの範囲）。",
+        opts: ["192～223", "1～126", "128～191", "224～239"],
+        ans: 0,
+        exp: "クラスAは1～126、クラスBは128～191、クラスCは192～223、クラスDは224～239の範囲です。"
+    },
+    {
+        cat: 1,
+        q: "プライベートIPアドレスとして定められている範囲に含まれるものはどれか。",
+        opts: [
+            "192.168.0.0～192.168.255.255",
+            "8.8.8.0～8.8.8.255",
+            "172.32.0.0～172.32.255.255",
+            "203.0.113.0～203.0.113.255"
+        ],
+        ans: 0,
+        exp: "プライベートIPアドレスの範囲は 10.0.0.0/8、172.16.0.0/12（172.16～172.31）、192.168.0.0/16 です。192.168.0.0/16はこれに該当します。"
+    },
+    {
+        cat: 1,
+        q: "サブネットマスクの役割として最も適切なものはどれか。",
+        opts: [
+            "IPアドレスのうち、どこまでがネットワーク部でどこからがホスト部かを示す。",
+            "MACアドレスを暗号化する。",
+            "ドメイン名をIPアドレスに変換する。",
+            "ポート番号の範囲を制限する。"
+        ],
+        ans: 0,
+        exp: "サブネットマスクは32ビットのIPアドレスのうち、ネットワーク部とホスト部の境界を示す役割を持ちます。"
+    },
+    {
+        cat: 1,
+        q: "CIDR表記「192.168.1.0/24」における「/24」が意味するものはどれか。",
+        opts: [
+            "先頭から24ビットがネットワーク部であることを示す。",
+            "ホスト部が24ビットであることを示す。",
+            "割り当て可能なホスト数が24個であることを示す。",
+            "サブネット数が24個であることを示す。"
+        ],
+        ans: 0,
+        exp: "「/24」はサブネットマスクの中で1になっているビット数（ネットワーク部のビット数）が24ビットであることを表します。"
+    },
+    {
+        cat: 1,
+        q: "サブネットマスク「/24」を10進数表記にするとどれか。",
+        opts: ["255.255.255.0", "255.255.0.0", "255.0.0.0", "255.255.255.255"],
+        ans: 0,
+        exp: "/24は先頭24ビットが1で残り8ビットが0のため、10進数表記では255.255.255.0となります。"
+    },
+    {
+        cat: 1,
+        q: "サブネットマスク「/26」のネットワークにおいて、割り当て可能なホストアドレスの最大数はいくつか。",
+        opts: ["62個", "64個", "30個", "126個"],
+        ans: 0,
+        exp: "ホストビット数は32-26=6ビット。2^6=64からネットワークアドレスとブロードキャストアドレスの2つを除いた62個が割り当て可能なホスト数です。"
+    },
+    {
+        cat: 1,
+        q: "IPアドレス「192.168.1.100/25」が属するネットワークのネットワークアドレスはどれか。",
+        opts: ["192.168.1.0", "192.168.1.128", "192.168.1.64", "192.168.1.100"],
+        ans: 0,
+        exp: "/25はブロックサイズ128。100は0～127の範囲に含まれるため、ネットワークアドレスは192.168.1.0です。"
+    },
+    {
+        cat: 1,
+        q: "IPアドレス「10.0.0.50/28」が属するサブネットのブロードキャストアドレスはどれか。",
+        opts: ["10.0.0.63", "10.0.0.255", "10.0.0.47", "10.0.0.31"],
+        ans: 0,
+        exp: "/28はブロックサイズ16。50は48～63の区切りに含まれるため、ネットワークアドレスは10.0.0.48、ブロードキャストアドレスは10.0.0.63です。"
+    },
+    {
+        cat: 1,
+        q: "VLSM（Variable Length Subnet Mask）の説明として最も適切なものはどれか。",
+        opts: [
+            "1つのネットワークの中で、必要なホスト数に応じて異なる長さのサブネットマスクを使い分ける技術である。",
+            "すべてのサブネットに同じ長さのサブネットマスクを強制する規則である。",
+            "IPv6専用のアドレッシング技術である。",
+            "MACアドレスの割り当て方式の一つである。"
+        ],
+        ans: 0,
+        exp: "VLSMは、必要なホスト数に応じて可変長のサブネットマスクを使うことで、IPアドレスの利用効率を高める技術です。"
+    },
+    {
+        cat: 1,
+        q: "自分自身を示すループバックアドレスとして一般的に使用されるIPv4アドレスはどれか。",
+        opts: ["127.0.0.1", "0.0.0.0", "255.255.255.255", "169.254.0.1"],
+        ans: 0,
+        exp: "127.0.0.1（127.0.0.0/8の範囲）は自分自身を示すループバックアドレスとして予約されています。"
+    },
+    {
+        cat: 1,
+        q: "DHCPサーバーからIPアドレスを取得できなかった場合に、Windows端末などが自動的に割り当てる特殊なアドレス範囲はどれか。",
+        opts: ["169.254.0.0/16（APIPA）", "10.0.0.0/8", "192.0.2.0/24", "224.0.0.0/4"],
+        ans: 0,
+        exp: "APIPA（Automatic Private IP Addressing）は169.254.0.0/16の範囲で、DHCPが利用できない場合に端末が自動的に割り当てます。"
+    },
+    {
+        cat: 1,
+        q: "サブネッティングを行う主な目的として、最も適切なものはどれか。",
+        opts: [
+            "1つの大きなネットワークを複数の小さなネットワークに分割し、ブロードキャストドメインを小さくして管理・効率性を高めるため。",
+            "MACアドレスの重複を防ぐため。",
+            "通信速度を物理的に向上させるため。",
+            "暗号化通信を実現するため。"
+        ],
+        ans: 0,
+        exp: "サブネッティングにより大きなネットワークを分割することで、ブロードキャストトラフィックの削減やアドレスの効率的な利用、管理性の向上が図れます。"
+    },
+    {
+        cat: 1,
+        q: "あるネットワークで256個のIPアドレスを持つ場合、これは何ビットのホスト部に相当するか。",
+        opts: ["8ビット", "4ビット", "16ビット", "24ビット"],
+        ans: 0,
+        exp: "2^8=256のため、ホスト部が8ビットのとき256個のアドレス（このうちネットワークアドレスとブロードキャストアドレスを除くと254個が割当可能）となります。"
+    },
+    {
+        cat: 1,
+        q: "サブネットマスク「255.255.255.240」はCIDR表記でどれになるか。",
+        opts: ["/28", "/24", "/26", "/30"],
+        ans: 0,
+        exp: "255.255.255.240を2進数にすると11111111.11111111.11111111.11110000となり、1のビット数は28個のため/28です。"
+    },
+    {
+        cat: 1,
+        q: "IPv6アドレスは何ビットで構成されるか。",
+        opts: ["128ビット", "32ビット", "64ビット", "256ビット"],
+        ans: 0,
+        exp: "IPv6アドレスは128ビットで構成され、IPv4（32ビット）よりも遥かに広いアドレス空間を持ちます。"
+    },
+    {
+        cat: 1,
+        q: "IPv6アドレスの一般的な表記方法として正しいものはどれか。",
+        opts: [
+            "16ビットごとにコロン（:）で区切った16進数で表記する。",
+            "8ビットごとにドット（.）で区切った10進数で表記する。",
+            "6バイトをハイフンで区切った16進数で表記する。",
+            "4桁の10進数のみで表記する。"
+        ],
+        ans: 0,
+        exp: "IPv6アドレスは128ビットを16ビットずつ8つのグループに分け、それぞれを16進数にしてコロンで区切って表記します。"
+    },
+    {
+        cat: 1,
+        q: "IPv6アドレスにおいて、リンクローカルアドレスとして使用される先頭のプレフィックスはどれか。",
+        opts: ["fe80::/10", "2001::/16", "::1/128", "ff00::/8"],
+        ans: 0,
+        exp: "fe80::/10はリンクローカルアドレスとして使用され、同一リンク（同一セグメント）内での通信に用いられます。"
+    },
+    {
+        cat: 1,
+        q: "IPアドレスの中で、ホスト部の全ビットが「1」であるアドレスは何を示すか。",
+        opts: ["ブロードキャストアドレス", "ネットワークアドレス", "ループバックアドレス", "デフォルトゲートウェイアドレス"],
+        ans: 0,
+        exp: "ホスト部の全ビットが1のアドレスは、そのネットワーク内の全ホストに送信するブロードキャストアドレスです。"
+    },
+    {
+        cat: 1,
+        q: "IPアドレスの中で、ホスト部の全ビットが「0」であるアドレスは何を示すか。",
+        opts: ["ネットワークアドレス", "ブロードキャストアドレス", "ゲートウェイアドレス", "ユニキャストアドレス"],
+        ans: 0,
+        exp: "ホスト部の全ビットが0のアドレスは、そのネットワーク自体を表すネットワークアドレスであり、ホストには割り当てられません。"
+    },
+    {
+        cat: 1,
+        q: "「192.168.1.0/24」のネットワークで実際に端末に割り当て可能なホストアドレスの数はいくつか。",
+        opts: ["254個", "256個", "255個", "253個"],
+        ans: 0,
+        exp: "/24のホストビットは8ビットで2^8=256。ここからネットワークアドレスとブロードキャストアドレスの2つを除いた254個が割り当て可能です。"
+    },
+    {
+        cat: 1,
+        q: "サブネットマスク「/30」のネットワークで割り当て可能なホスト数はいくつか。",
+        opts: ["2個", "4個", "6個", "1個"],
+        ans: 0,
+        exp: "/30はホストビットが2ビットで2^2=4。ここから2つ（ネットワーク・ブロードキャスト）を除くと2個で、主にルータ間のポイントツーポイントリンクに利用されます。"
+    },
+    {
+        cat: 1,
+        q: "あるネットワークを4つのサブネットに均等に分割したい場合、追加で借用する必要があるホストビット数はいくつか。",
+        opts: ["2ビット", "4ビット", "1ビット", "8ビット"],
+        ans: 0,
+        exp: "4つに分割するには2^n=4を満たすn=2ビットをホスト部からネットワーク部側に借用する必要があります。"
+    },
+    {
+        cat: 1,
+        q: "静的（スタティック）にIPアドレスを設定する方法の説明として適切なものはどれか。",
+        opts: [
+            "管理者が手動で機器にIPアドレスを設定する方式である。",
+            "DHCPサーバーが自動的にIPアドレスを割り当てる方式である。",
+            "ARPによってIPアドレスが自動生成される方式である。",
+            "IPv6でのみ利用できる設定方式である。"
+        ],
+        ans: 0,
+        exp: "静的（スタティック）設定は管理者が手動で固定のIPアドレスを設定する方式で、サーバーなど変更されては困る機器に用いられます。"
+    },
+    {
+        cat: 1,
+        q: "動的（ダイナミック）にIPアドレスを割り当てる仕組みとして代表的なものはどれか。",
+        opts: ["DHCP", "ARP", "ICMP", "STP"],
+        ans: 0,
+        exp: "DHCP（Dynamic Host Configuration Protocol）はクライアントに自動的にIPアドレス等の設定情報を配布する仕組みです。"
+    },
+    {
+        cat: 1,
+        q: "サブネットマスクを用いてネットワーク部を長くする（例: /24から/26にする）と、一般的にどうなるか。",
+        opts: [
+            "サブネットの数は増えるが、各サブネットに割り当てられるホスト数は減る。",
+            "サブネットの数は減るが、各サブネットのホスト数は増える。",
+            "サブネットの数もホスト数も変化しない。",
+            "IPアドレス自体のビット数が変化する。"
+        ],
+        ans: 0,
+        exp: "ネットワーク部を長くする（借用ビットを増やす）とサブネット数は増加しますが、その分ホスト部が短くなるため各サブネットのホスト数は減少します。"
+    },
+    {
+        cat: 1,
+        q: "「172.16.0.0/12」はどの範囲のプライベートアドレスを含むか。",
+        opts: [
+            "172.16.0.0～172.31.255.255",
+            "172.0.0.0～172.255.255.255",
+            "172.16.0.0～172.16.255.255",
+            "172.100.0.0～172.200.255.255"
+        ],
+        ans: 0,
+        exp: "172.16.0.0/12は172.16.0.0～172.31.255.255の範囲を示すプライベートアドレスです。"
+    },
+    {
+        cat: 1,
+        q: "クラスAアドレスにおけるデフォルトのサブネットマスクはどれか。",
+        opts: ["255.0.0.0", "255.255.0.0", "255.255.255.0", "255.255.255.255"],
+        ans: 0,
+        exp: "クラスAのデフォルトサブネットマスクは255.0.0.0（/8）です。クラスBは255.255.0.0（/16）、クラスCは255.255.255.0（/24）です。"
+    },
+    {
+        cat: 1,
+        q: "「予約されたアドレス」として使用され、ルーティング不能なデフォルトルートの表現などに使われるIPv4アドレスはどれか。",
+        opts: ["0.0.0.0", "255.255.255.255", "127.0.0.1", "192.0.2.1"],
+        ans: 0,
+        exp: "0.0.0.0は「不特定」を表すアドレスで、デフォルトルート（0.0.0.0/0）などの表記に使用されます。"
+    },
+    {
+        cat: 1,
+        q: "ネットワーク設計において、あるサブネットで必要なホスト数が「50台」の場合、最低限確保すべきホストビット数はいくつか。",
+        opts: ["6ビット", "5ビット", "7ビット", "8ビット"],
+        ans: 0,
+        exp: "2^6-2=62台まで収容可能なため6ビットが必要です。2^5-2=30では50台を収容できません。"
+    },
+    {
+        cat: 1,
+        q: "VLSMを使用する利点として最も適切なものはどれか。",
+        opts: [
+            "各サブネットに必要な分だけアドレスを割り当てられるため、IPアドレス空間を無駄なく利用できる。",
+            "すべてのサブネットが同じホスト数を持つように統一できる。",
+            "MACアドレスの重複を防止できる。",
+            "ルーティングプロトコルを使用せずに済むようになる。"
+        ],
+        ans: 0,
+        exp: "VLSMにより必要なホスト数に応じて可変長のマスクを設定できるため、アドレスの無駄な浪費を抑えられます。"
+    },
+
+    // -------------------------------------------------------------
+    // 【カテゴリ2: イーサネット・スイッチング基礎】 (30問)
+    // -------------------------------------------------------------
+    {
+        cat: 2,
+        q: "イーサネットは主にOSI参照モデルのどの層に関連する技術か。",
+        opts: [
+            "物理層とデータリンク層",
+            "ネットワーク層とトランスポート層",
+            "セッション層とプレゼンテーション層",
+            "アプリケーション層のみ"
+        ],
+        ans: 0,
+        exp: "イーサネットは物理層のケーブル規格や信号方式、データリンク層のフレームフォーマットやMACアドレスの扱いを規定する技術です。"
+    },
+    {
+        cat: 2,
+        q: "スイッチが持つ、ポートとMACアドレスの対応関係を記録した表を何と呼ぶか。",
+        opts: ["MACアドレステーブル", "ルーティングテーブル", "ARPテーブル", "VLANテーブル"],
+        ans: 0,
+        exp: "スイッチは受信したフレームの送信元MACアドレスと受信ポートを対応付けてMACアドレステーブルに学習し、以降の転送に利用します。"
+    },
+    {
+        cat: 2,
+        q: "ハブとスイッチの違いとして適切な説明はどれか。",
+        opts: [
+            "ハブは受信データを全ポートに転送するが、スイッチはMACアドレスに基づき必要なポートにのみ転送する。",
+            "ハブはMACアドレスを学習するが、スイッチは学習しない。",
+            "ハブはネットワーク層の機器であり、スイッチは物理層の機器である。",
+            "ハブとスイッチの機能に違いはない。"
+        ],
+        ans: 0,
+        exp: "ハブは受信した信号を単純に全ポートへ転送しますが、スイッチはMACアドレステーブルを参照して必要なポートのみへ転送するため効率的です。"
+    },
+    {
+        cat: 2,
+        q: "コリジョンドメインの説明として適切なものはどれか。",
+        opts: [
+            "同時に信号を送信すると衝突（コリジョン）が発生する可能性がある範囲のことである。",
+            "ブロードキャストフレームが到達する範囲のことである。",
+            "IPアドレスが重複してはいけない範囲のことである。",
+            "VLANが分割される単位のことである。"
+        ],
+        ans: 0,
+        exp: "コリジョンドメインは、複数の機器が同時に送信すると信号の衝突が起こりうる範囲を指します。スイッチはポートごとにコリジョンドメインを分割します。"
+    },
+    {
+        cat: 2,
+        q: "スイッチ（レイヤ2スイッチ）を導入した場合の、ブロードキャストドメインへの影響として正しいものはどれか。",
+        opts: [
+            "レイヤ2スイッチだけではブロードキャストドメインは分割されない（VLANを使わない限り1つのまま）。",
+            "レイヤ2スイッチを導入するとブロードキャストドメインは自動的にポートごとに分割される。",
+            "スイッチはブロードキャストフレームを転送しない。",
+            "スイッチはブロードキャストドメインを完全に無くす。"
+        ],
+        ans: 0,
+        exp: "レイヤ2スイッチはコリジョンドメインをポートごとに分割しますが、ブロードキャストドメインはVLANを設定しない限り1つのままです。ブロードキャストドメインの分割にはルータやVLANが必要です。"
+    },
+    {
+        cat: 2,
+        q: "VLAN（Virtual LAN）を導入する目的として最も適切なものはどれか。",
+        opts: [
+            "物理的な配線構成に関わらず、論理的にネットワークを分割してブロードキャストドメインを分けるため。",
+            "スイッチのポート数を物理的に増やすため。",
+            "ケーブルの長さの制限を無くすため。",
+            "MACアドレスを暗号化するため。"
+        ],
+        ans: 0,
+        exp: "VLANはスイッチ内で論理的にネットワークを分割する技術で、部署やグループごとにブロードキャストドメインを分離し、セキュリティや管理性を向上させます。"
+    },
+    {
+        cat: 2,
+        q: "複数のVLANのトラフィックを1本の物理リンクでまとめて転送するために使用されるポートの種類はどれか。",
+        opts: ["トランクポート", "アクセスポート", "コンソールポート", "アップリンクポート"],
+        ans: 0,
+        exp: "トランクポートは複数のVLANのフレームにタグ（IEEE802.1Qタグ等）を付加し、1本のリンクで複数VLAN分の通信をまとめて伝送します。"
+    },
+    {
+        cat: 2,
+        q: "1つのVLANにのみ所属する、エンドユーザー端末を接続するためのスイッチポートの種類はどれか。",
+        opts: ["アクセスポート", "トランクポート", "ミラーポート", "アップリンクポート"],
+        ans: 0,
+        exp: "アクセスポートは単一のVLANに割り当てられ、PCなどのエンドユーザー端末を接続するための一般的なポートです。"
+    },
+    {
+        cat: 2,
+        q: "スパニングツリープロトコル（STP）の主な目的はどれか。",
+        opts: [
+            "スイッチ間で冗長なリンクによって発生するループを防止する。",
+            "VLAN間のルーティングを行う。",
+            "IPアドレスを自動的に割り当てる。",
+            "スイッチのポート速度を自動調整する。"
+        ],
+        ans: 0,
+        exp: "STPは冗長構成のネットワークにおいてループが発生しないよう、一部のポートを論理的にブロッキング状態にする制御プロトコルです。"
+    },
+    {
+        cat: 2,
+        q: "STPにおいて、ループ防止のために通信を一時的に遮断している状態のポートを何と呼ぶか。",
+        opts: ["ブロッキングポート", "フォワーディングポート", "リスニングポート", "ラーニングポート"],
+        ans: 0,
+        exp: "STPでループになりうる経路上のポートは「ブロッキング状態」となり、通常のデータ転送を行いません。"
+    },
+    {
+        cat: 2,
+        q: "全二重（Full Duplex）通信の説明として適切なものはどれか。",
+        opts: [
+            "送信と受信を同時に行うことができる通信方式であり、理論上コリジョンが発生しない。",
+            "送信と受信を交互にしか行えない通信方式である。",
+            "無線通信でのみ利用される方式である。",
+            "1本の心線で通信を行う方式のことである。"
+        ],
+        ans: 0,
+        exp: "全二重通信は送受信を同時に独立して行える方式で、現代の多くのスイッチ接続で採用されており、コリジョンが理論上発生しません。"
+    },
+    {
+        cat: 2,
+        q: "半二重（Half Duplex）通信の説明として適切なものはどれか。",
+        opts: [
+            "送信と受信を同時には行えず、交互に切り替えて通信を行う方式である。",
+            "送信と受信を完全に同時に行える方式である。",
+            "光ファイバでのみ使用される通信方式である。",
+            "ルータ間の通信でのみ用いられる方式である。"
+        ],
+        ans: 0,
+        exp: "半二重通信は同じ回線で送信と受信を交互に行う方式で、同時送信を行うとコリジョンが発生する可能性があります。"
+    },
+    {
+        cat: 2,
+        q: "スイッチがMACアドレステーブルに登録されていない宛先MACアドレス宛のフレームを受信した場合の動作として適切なものはどれか。",
+        opts: [
+            "受信ポートを除く全ポートにフレームをフラッディング（一斉送信）する。",
+            "フレームを破棄する。",
+            "送信元にエラーを返す。",
+            "ルーティングテーブルを参照して転送する。"
+        ],
+        ans: 0,
+        exp: "宛先MACアドレスが不明な場合、スイッチは受信ポート以外の全ポートにフレームをフラッディングし、該当する機器からの応答を待ちます。"
+    },
+    {
+        cat: 2,
+        q: "一般的なツイストペアケーブルの規格「Cat6」に関する説明として適切なものはどれか。",
+        opts: [
+            "Cat5eよりも高い伝送性能を持ち、1000BASE-Tなどで利用されるUTPケーブルの規格である。",
+            "光ファイバケーブルの規格の一種である。",
+            "無線LANの通信規格の一種である。",
+            "電話回線専用のケーブル規格である。"
+        ],
+        ans: 0,
+        exp: "Cat6（カテゴリ6）はツイストペアケーブルの規格の一つで、Cat5eより高い周波数帯域に対応し、ギガビットイーサネット等で使用されます。"
+    },
+    {
+        cat: 2,
+        q: "同じ種類の機器同士（PC-PC、スイッチ-スイッチなど）を直接接続する際に、伝統的に使用されてきたケーブルの種類はどれか。",
+        opts: ["クロスケーブル", "ストレートケーブル", "光ファイバケーブルのみ", "同軸ケーブル"],
+        ans: 0,
+        exp: "伝統的には、同種の機器同士を直接接続する場合はクロスケーブル、異なる種類の機器（PC-スイッチなど）を接続する場合はストレートケーブルが使用されてきました（現在はAuto-MDI/MDIX機能により自動判別されることが多い）。"
+    },
+    {
+        cat: 2,
+        q: "イーサネットフレームのヘッダに含まれる情報として適切なものはどれか。",
+        opts: [
+            "宛先MACアドレスと送信元MACアドレス",
+            "宛先IPアドレスと送信元IPアドレス",
+            "宛先ポート番号と送信元ポート番号",
+            "宛先ドメイン名"
+        ],
+        ans: 0,
+        exp: "イーサネットフレームのヘッダには宛先MACアドレス、送信元MACアドレス、タイプ（プロトコル種別）などが含まれます。"
+    },
+    {
+        cat: 2,
+        q: "CSMA/CD方式の説明として最も適切なものはどれか。",
+        opts: [
+            "伝送路の使用状況を確認してから送信し、衝突を検知した場合は再送を行う、従来のイーサネットの通信制御方式である。",
+            "無線LANで使用される衝突回避専用の方式である。",
+            "ルータ間のルーティング制御方式である。",
+            "VLANを識別するためのタグ付け方式である。"
+        ],
+        ans: 0,
+        exp: "CSMA/CD（Carrier Sense Multiple Access with Collision Detection）は、送信前に回線の使用状況を確認し、衝突が発生した場合には再送を行う、半二重イーサネットの制御方式です。"
+    },
+    {
+        cat: 2,
+        q: "「1000BASE-T」の規格が示す最大通信速度はどれか。",
+        opts: ["1Gbps（1000Mbps）", "100Mbps", "10Mbps", "10Gbps"],
+        ans: 0,
+        exp: "1000BASE-Tはツイストペアケーブルを使用し、最大1Gbps（1000Mbps）の通信速度を実現するイーサネット規格です。"
+    },
+    {
+        cat: 2,
+        q: "VLAN間で通信を行うために、一般的に必要となる機器はどれか。",
+        opts: ["ルータ、またはレイヤ3スイッチ", "レイヤ2スイッチのみ", "ハブのみ", "リピータのみ"],
+        ans: 0,
+        exp: "VLANはブロードキャストドメインを分離するため、異なるVLAN間で通信するにはルーティング機能を持つルータやレイヤ3スイッチが必要です。"
+    },
+    {
+        cat: 2,
+        q: "トランクリンクにおいて、どのVLANに属するフレームかを識別するために使用される標準規格はどれか。",
+        opts: ["IEEE802.1Q", "IEEE802.3", "IEEE802.11", "IEEE802.1X"],
+        ans: 0,
+        exp: "IEEE802.1Qは、トランクリンクを通過するフレームにVLANタグを付加するための標準規格です。"
+    },
+    {
+        cat: 2,
+        q: "リンクアグリゲーション（EtherChannelなど）の目的として適切なものはどれか。",
+        opts: [
+            "複数の物理リンクを束ねて、帯域幅の増加や冗長性の確保を図る。",
+            "1本のケーブルの伝送距離を延長する。",
+            "VLANの数を増やす。",
+            "MACアドレスを暗号化する。"
+        ],
+        ans: 0,
+        exp: "リンクアグリゲーションは複数の物理ポート・ケーブルを論理的に1本のリンクとして束ね、帯域の拡大や耐障害性の向上を図る技術です。"
+    },
+    {
+        cat: 2,
+        q: "PoE（Power over Ethernet）の説明として適切なものはどれか。",
+        opts: [
+            "LANケーブルを通じて電力を供給する技術であり、IP電話やWi-Fiアクセスポイントなどに利用される。",
+            "イーサネットの通信速度を向上させる技術である。",
+            "VLANのタグ付け技術である。",
+            "光ファイバの信号増幅技術である。"
+        ],
+        ans: 0,
+        exp: "PoEはLANケーブル（ツイストペアケーブル）を通じてデータ通信と同時に電力を供給する技術で、電源確保が難しい場所への機器設置に有用です。"
+    },
+    {
+        cat: 2,
+        q: "レイヤ2スイッチとレイヤ3スイッチの違いとして適切なものはどれか。",
+        opts: [
+            "レイヤ3スイッチはルーティング機能（IPアドレスに基づく転送）も備えるが、レイヤ2スイッチはMACアドレスに基づく転送のみを行う。",
+            "レイヤ2スイッチの方がレイヤ3スイッチより高機能である。",
+            "レイヤ3スイッチはMACアドレスを扱わない。",
+            "両者に機能上の違いはない。"
+        ],
+        ans: 0,
+        exp: "レイヤ3スイッチはMACアドレスによるスイッチング機能に加え、IPアドレスに基づくルーティング機能も持つ点がレイヤ2スイッチと異なります。"
+    },
+    {
+        cat: 2,
+        q: "デュプレックスミスマッチが発生する原因として適切なものはどれか。",
+        opts: [
+            "接続する両端の機器の通信モード（全二重・半二重）設定が一致していないこと。",
+            "IPアドレスの設定ミス。",
+            "VLAN番号の設定ミス。",
+            "サブネットマスクの設定ミス。"
+        ],
+        ans: 0,
+        exp: "デュプレックスミスマッチは、リンクの両端で全二重・半二重の設定が食い違うことで発生し、通信品質の低下（遅延やエラー増加）を招きます。"
+    },
+    {
+        cat: 2,
+        q: "スイッチのMACアドレステーブルにエントリが登録されたまま一定時間フレームを受信しなかった場合の一般的な動作はどれか。",
+        opts: [
+            "エージングタイムの経過後、そのエントリはテーブルから削除される。",
+            "エントリは永久に保持され続ける。",
+            "スイッチが自動的に再起動する。",
+            "該当ポートが自動的に無効化される。"
+        ],
+        ans: 0,
+        exp: "スイッチのMACアドレステーブルの各エントリには一定のエージングタイム（有効期限）があり、その間フレームを受信しないと自動的に削除されます。"
+    },
+    {
+        cat: 2,
+        q: "過剰なブロードキャストフレームがネットワーク全体を占有し、通信に支障をきたす現象を何と呼ぶか。",
+        opts: ["ブロードキャストストーム", "コリジョン", "デュプレックスミスマッチ", "スプリットホライズン"],
+        ans: 0,
+        exp: "ループなどが原因でブロードキャストフレームが際限なく増殖・循環する現象をブロードキャストストームと呼び、STPなどで防止します。"
+    },
+    {
+        cat: 2,
+        q: "スイッチのコンソールポートの主な用途はどれか。",
+        opts: [
+            "ケーブルを使って直接接続し、初期設定やメンテナンスを行うための管理用ポートである。",
+            "VLAN間の通信を中継するためのポートである。",
+            "電力供給専用のポートである。",
+            "光ファイバを接続するための専用ポートである。"
+        ],
+        ans: 0,
+        exp: "コンソールポートはPCなどを直接接続し、初期設定やトラブルシューティングなどの管理作業を行うためのポートです。"
+    },
+    {
+        cat: 2,
+        q: "ネイティブVLANの説明として適切なものはどれか。",
+        opts: [
+            "トランクリンク上で、VLANタグを付加せずに（タグなしで）転送されるVLANのことである。",
+            "すべてのVLANの中で最も優先度が高いVLANのことである。",
+            "IPv6専用のVLANのことである。",
+            "スイッチが最初に学習するMACアドレスに関連するVLANのことである。"
+        ],
+        ans: 0,
+        exp: "ネイティブVLANはIEEE802.1Qトランクにおいて、タグを付けずに転送される特別なVLANです（デフォルトはVLAN1であることが多い）。"
+    },
+    {
+        cat: 2,
+        q: "光ファイバケーブルの特徴として適切なものはどれか。",
+        opts: [
+            "電気的なノイズの影響を受けにくく、長距離・高速な伝送に適している。",
+            "銅線に比べて安価で、短距離接続にのみ使用される。",
+            "電磁誘導によって信号が伝送される。",
+            "PoEによる給電に最も適したケーブルである。"
+        ],
+        ans: 0,
+        exp: "光ファイバは光信号を用いるため電磁ノイズの影響を受けにくく、長距離伝送や高速通信に適していますが、一般に銅線ケーブルより高価です。"
+    },
+    {
+        cat: 2,
+        q: "スイッチにおいて、あるポートで受信したフレームの送信元MACアドレスをMACアドレステーブルに記録する処理を何と呼ぶか。",
+        opts: ["学習（ラーニング）", "フラッディング", "フォワーディング", "フィルタリング"],
+        ans: 0,
+        exp: "スイッチは受信フレームの送信元MACアドレスと受信ポートをMACアドレステーブルに記録します。この処理を「学習（ラーニング）」と呼びます。"
+    },
+
+    // -------------------------------------------------------------
+    // 【カテゴリ3: ルーティング基礎】 (30問)
+    // -------------------------------------------------------------
+    {
+        cat: 3,
+        q: "ルータの主な役割として最も適切なものはどれか。",
+        opts: [
+            "異なるネットワーク間でIPアドレスに基づきパケットを転送（ルーティング）する。",
+            "同一ネットワーク内でMACアドレスに基づきフレームを転送する。",
+            "ドメイン名をIPアドレスに変換する。",
+            "端末に自動的にIPアドレスを割り当てる。"
+        ],
+        ans: 0,
+        exp: "ルータはネットワーク層（第3層）で動作し、IPアドレスに基づいて異なるネットワーク間でパケットを中継・転送します。"
+    },
+    {
+        cat: 3,
+        q: "ルーティングテーブルに一般的に含まれる情報として適切なものはどれか。",
+        opts: [
+            "宛先ネットワークアドレス、サブネットマスク、ネクストホップ（次の転送先）",
+            "宛先MACアドレスとポート番号のみ",
+            "接続されたVLAN番号のみ",
+            "スイッチのMACアドレステーブルの内容"
+        ],
+        ans: 0,
+        exp: "ルーティングテーブルには宛先ネットワーク、サブネットマスク、出力インタフェースやネクストホップアドレス、メトリックなどの情報が保持されます。"
+    },
+    {
+        cat: 3,
+        q: "「0.0.0.0/0」と表記されるルーティングエントリは一般的に何を意味するか。",
+        opts: [
+            "デフォルトルート（他のどの経路にも一致しない場合に使われる経路）",
+            "自ネットワークのブロードキャストアドレス",
+            "ループバックアドレス宛の経路",
+            "IPv6専用の予約経路"
+        ],
+        ans: 0,
+        exp: "0.0.0.0/0はデフォルトルートを示し、ルーティングテーブル内の他のどのエントリにも一致しないパケットに対して使用される経路です。"
+    },
+    {
+        cat: 3,
+        q: "静的ルーティング（スタティックルーティング）の特徴として適切なものはどれか。",
+        opts: [
+            "管理者が手動で経路情報を設定するため、ネットワーク構成変更時に手動更新が必要である。",
+            "ルータ同士が自動的に経路情報を交換し、変化に自動対応する。",
+            "経路計算に複雑なアルゴリズムを必要とする。",
+            "大規模で頻繁に変化するネットワークに最も適している。"
+        ],
+        ans: 0,
+        exp: "静的ルーティングは管理者が経路を手動で設定する方式で、設定はシンプルですがネットワーク変更時には手動でのメンテナンスが必要です。"
+    },
+    {
+        cat: 3,
+        q: "動的ルーティング（ダイナミックルーティング）の特徴として適切なものはどれか。",
+        opts: [
+            "ルーティングプロトコルにより、ルータ同士が自動的に経路情報を交換し、ネットワーク変化に自動的に対応できる。",
+            "管理者が全ての経路を1つずつ手動設定する必要がある。",
+            "小規模で変化のないネットワークにのみ使用される。",
+            "ルーティングプロトコルを使用しない方式のことである。"
+        ],
+        ans: 0,
+        exp: "動的ルーティングはRIPやOSPFなどのルーティングプロトコルを用いて経路情報を自動的に学習・交換する方式です。"
+    },
+    {
+        cat: 3,
+        q: "代表的な動的ルーティングプロトコルの組み合わせとして適切なものはどれか。",
+        opts: [
+            "RIP、OSPF、EIGRP",
+            "HTTP、FTP、DNS",
+            "VLAN、STP、EtherChannel",
+            "TCP、UDP、ICMP"
+        ],
+        ans: 0,
+        exp: "RIP、OSPF、EIGRPはいずれも動的ルーティングプロトコルの代表例です。HTTP等はアプリケーション層のプロトコルです。"
+    },
+    {
+        cat: 3,
+        q: "ルーティングにおける「メトリック」の説明として適切なものはどれか。",
+        opts: [
+            "経路の優劣を判断するための指標（ホップ数や帯域幅など）である。",
+            "IPアドレスのビット数のことである。",
+            "ポート番号の範囲のことである。",
+            "VLANの識別番号のことである。"
+        ],
+        ans: 0,
+        exp: "メトリックは経路の良し悪しを評価するための数値指標で、ホップ数（RIP）や帯域幅・遅延（EIGRP、OSPFなど）が使われます。"
+    },
+    {
+        cat: 3,
+        q: "複数の情報源（プロトコル）から得た経路情報が競合した場合に、どの情報源をより信頼するかを判断するための指標はどれか。",
+        opts: ["アドミニストレーティブディスタンス（AD）", "メトリック", "TTL（Time To Live）", "ホップ数"],
+        ans: 0,
+        exp: "アドミニストレーティブディスタンス（AD）は、異なるルーティング情報源の信頼性を数値化したもので、値が小さいほど優先されます。"
+    },
+    {
+        cat: 3,
+        q: "ルーティングテーブルにおいて、複数の経路が宛先に一致する場合、一般的にどの経路が優先されるか。",
+        opts: [
+            "最も長いサブネットマスク（最長一致：ロンゲストマッチ）を持つ経路",
+            "最も短いサブネットマスクを持つ経路",
+            "最初にテーブルに登録された経路",
+            "アルファベット順で先頭に来る経路"
+        ],
+        ans: 0,
+        exp: "ルータは宛先アドレスに一致する複数の経路がある場合、より詳細な（サブネットマスクが長い）経路を優先する「最長一致（ロンゲストマッチ）」の原則に従います。"
+    },
+    {
+        cat: 3,
+        q: "パケットが送信元から宛先まで経由するルータの数を表す用語はどれか。",
+        opts: ["ホップ数", "帯域幅", "TTL値そのもの", "ブロードキャストカウント"],
+        ans: 0,
+        exp: "ホップ数はパケットが宛先に到達するまでに経由するルータ（中継機器）の数を示す指標です。RIPではこのホップ数がメトリックとして使われます。"
+    },
+    {
+        cat: 3,
+        q: "RIP（Routing Information Protocol）の特徴として適切なものはどれか。",
+        opts: [
+            "距離ベクトル型のプロトコルであり、ホップ数をメトリックとして使用し、最大15ホップまでしか経路として認識できない。",
+            "リンクステート型のプロトコルであり、ホップ数に制限がない。",
+            "BGPと同じくEGPに分類されるプロトコルである。",
+            "VLAN間ルーティング専用のプロトコルである。"
+        ],
+        ans: 0,
+        exp: "RIPは距離ベクトル型のルーティングプロトコルで、ホップ数をメトリックとし、16以上は到達不能とみなすため最大15ホップまでしか扱えません。"
+    },
+    {
+        cat: 3,
+        q: "OSPF（Open Shortest Path First）の特徴として適切なものはどれか。",
+        opts: [
+            "リンクステート型のプロトコルであり、ネットワーク全体のトポロジ情報を基に最短経路を計算する。",
+            "距離ベクトル型のプロトコルであり、ホップ数のみをメトリックとする。",
+            "主にWAN間のインターネット全体の経路制御（EGP）に使用される。",
+            "IPv4環境でのみ動作し、IPv6には対応しない。"
+        ],
+        ans: 0,
+        exp: "OSPFはリンクステート型のルーティングプロトコルで、各ルータがネットワーク全体のトポロジ情報を持ち、最短経路を計算します。"
+    },
+    {
+        cat: 3,
+        q: "ネットワーク構成の変化（リンク障害など）が発生してから、すべてのルータが最新の経路情報で一致した状態になるまでの過程を何と呼ぶか。",
+        opts: ["コンバージェンス（収束）", "フラッディング", "カプセル化", "アドミニストレーティブディスタンス"],
+        ans: 0,
+        exp: "コンバージェンス（収束）とは、ネットワークの変化後、すべてのルータのルーティングテーブルが最新の一貫した状態になるまでの過程を指します。"
+    },
+    {
+        cat: 3,
+        q: "ルーティングループが発生した場合の典型的な問題はどれか。",
+        opts: [
+            "パケットが宛先に到達できず、ルータ間を延々と回り続けてしまう。",
+            "MACアドレステーブルが破損する。",
+            "VLANタグが自動的に付け替えられる。",
+            "IPアドレスの重複が発生する。"
+        ],
+        ans: 0,
+        exp: "ルーティングループが発生すると、パケットが正しい宛先に到達できずに複数のルータ間を循環し続け、帯域を無駄に消費してしまいます。"
+    },
+    {
+        cat: 3,
+        q: "自端末が別のネットワークにある宛先と通信する際に、デフォルトゲートウェイの設定が必要な理由はどれか。",
+        opts: [
+            "自ネットワーク外への通信を最初にどこへ転送すればよいかを端末が知る必要があるため。",
+            "同一ネットワーク内の通信でMACアドレスを解決するため。",
+            "DNSによる名前解決を行うため。",
+            "DHCPによるIPアドレス取得を行うため。"
+        ],
+        ans: 0,
+        exp: "端末は自分と異なるネットワーク宛の通信を行う場合、その最初の転送先となるデフォルトゲートウェイ（ルータ）の情報が必要です。"
+    },
+    {
+        cat: 3,
+        q: "遠隔地のルータ同士をWAN回線で接続する際によく使用されるインタフェースの種類はどれか。",
+        opts: ["シリアルインタフェース", "VLANインタフェースのみ", "コンソールインタフェースのみ", "USBインタフェースのみ"],
+        ans: 0,
+        exp: "従来型のWAN接続には、専用線などに接続するためのシリアルインタフェースがルータに搭載されることが一般的でした。"
+    },
+    {
+        cat: 3,
+        q: "静的ルート（スタティックルート）を設定する際に、一般的に指定が必要な情報の組み合わせはどれか。",
+        opts: [
+            "宛先ネットワークアドレス、サブネットマスク、ネクストホップ（または出力インタフェース）",
+            "宛先MACアドレスとVLAN番号",
+            "ポート番号とプロトコル種別",
+            "ホスト名とDNSサーバーアドレス"
+        ],
+        ans: 0,
+        exp: "静的ルートの設定には、宛先ネットワークアドレス、サブネットマスク、そしてパケットを転送する次の宛先（ネクストホップIPアドレスや出力インタフェース）を指定します。"
+    },
+    {
+        cat: 3,
+        q: "「ルーテッドプロトコル」と「ルーティングプロトコル」の違いに関する説明として適切なものはどれか。",
+        opts: [
+            "ルーテッドプロトコル（IPなど）は実際にデータを運ぶために使われ、ルーティングプロトコル（OSPFなど）は経路情報を交換するために使われる。",
+            "両者は全く同じ意味であり、区別は存在しない。",
+            "ルーティングプロトコルはデータリンク層のみで動作する。",
+            "ルーテッドプロトコルはルータ同士の経路交換専用のプロトコルである。"
+        ],
+        ans: 0,
+        exp: "IPのようにエンドツーエンドでデータを運ぶためのプロトコルを「ルーテッドプロトコル」、OSPFやRIPのように経路情報を交換するためのプロトコルを「ルーティングプロトコル」と呼びます。"
+    },
+    {
+        cat: 3,
+        q: "tracerouteコマンド（tracert）が経路上の各ルータを特定する際に利用する仕組みとして適切なものはどれか。",
+        opts: [
+            "TTL値を1から順に増やしたパケットを送信し、各ルータからのICMPエラー応答を利用する。",
+            "各ルータのMACアドレスをARPで直接問い合わせる。",
+            "DNSに問い合わせて経路情報を取得する。",
+            "DHCPサーバーから経路情報を取得する。"
+        ],
+        ans: 0,
+        exp: "tracerouteはTTLを1、2、3…と増やしたパケットを送信し、TTLが0になった各ルータから返されるICMP Time Exceededメッセージを利用して経路を特定します。"
+    },
+    {
+        cat: 3,
+        q: "IPパケットに含まれるTTL（Time To Live）フィールドの役割はどれか。",
+        opts: [
+            "パケットが無限にネットワーク内を循環し続けることを防ぐため、経由するルータごとに値を減算し、0になった時点で破棄する。",
+            "パケットの優先度（QoS）を示す。",
+            "パケットの暗号化状態を示す。",
+            "送信元のポート番号を示す。"
+        ],
+        ans: 0,
+        exp: "TTLはルータを経由するたびに1ずつ減算され、0になるとそのパケットは破棄されます。これによりルーティングループなどでパケットが永久に循環することを防ぎます。"
+    },
+    {
+        cat: 3,
+        q: "1本の物理インタフェースにサブインタフェースを作成し、それぞれを異なるVLANに割り当てることでVLAN間ルーティングを実現する構成を一般に何と呼ぶか。",
+        opts: ["Router on a Stick", "EtherChannel", "スパニングツリー", "ポートミラーリング"],
+        ans: 0,
+        exp: "「Router on a Stick」は、1本の物理リンクをトランクとしてルータに接続し、サブインタフェースごとに各VLANのルーティングを行う構成方式です。"
+    },
+    {
+        cat: 3,
+        q: "プライベートIPアドレスを使用する社内ネットワークとインターネットの境界に位置し、NAT機能を提供することが多い機器はどれか。",
+        opts: ["境界ルータ（インターネット接続用ルータ）", "コアスイッチ", "アクセスポイント", "リピータハブ"],
+        ans: 0,
+        exp: "社内ネットワークとインターネットの境界に設置されるルータは、多くの場合NAT機能を持ち、プライベートアドレスとグローバルアドレスの変換を行います。"
+    },
+    {
+        cat: 3,
+        q: "WANとLANの境界に位置し、両者を接続する役割を果たす代表的な機器はどれか。",
+        opts: ["ルータ", "レイヤ2スイッチ", "リピータハブ", "無線LANアクセスポイント"],
+        ans: 0,
+        exp: "ルータは異なるネットワーク（LANとWANなど）を接続し、経路制御を行う機器です。"
+    },
+    {
+        cat: 3,
+        q: "複数の小さなネットワークの経路情報を、より大きな1つの経路情報にまとめてルーティングテーブルを簡素化する手法を何と呼ぶか。",
+        opts: ["経路集約（サマライゼーション）", "VLSM", "サブネッティング", "フラッディング"],
+        ans: 0,
+        exp: "経路集約（ルートサマライゼーション）は、複数の連続したネットワークの経路をまとめて1つの上位ネットワークとして広告し、ルーティングテーブルを簡素化する手法です。"
+    },
+    {
+        cat: 3,
+        q: "スタブネットワークの説明として適切なものはどれか。",
+        opts: [
+            "外部への出口が1つしかない（他ネットワークへの唯一の経路しか持たない）ネットワークのことである。",
+            "複数のインターネット接続業者と接続された冗長性の高いネットワークのことである。",
+            "VLANが存在しないネットワークのことである。",
+            "無線LANのみで構成されたネットワークのことである。"
+        ],
+        ans: 0,
+        exp: "スタブネットワークとは、外部ネットワークへの出口（経路）が1つしかないネットワークを指し、多くの場合デフォルトルートのみで十分に通信可能です。"
+    },
+    {
+        cat: 3,
+        q: "ルーティングプロトコルを分類する際の「IGP（Interior Gateway Protocol）」の説明として適切なものはどれか。",
+        opts: [
+            "1つの自律システム（AS）内部で使用されるルーティングプロトコルである。",
+            "異なる自律システム間で使用されるルーティングプロトコルである。",
+            "VLAN間の通信のみに使用されるプロトコルである。",
+            "無線LAN専用のルーティングプロトコルである。"
+        ],
+        ans: 0,
+        exp: "IGP（内部ゲートウェイプロトコル）はOSPFやRIP、EIGRPなど、1つの自律システム（AS）内で使用されるルーティングプロトコルです。"
+    },
+    {
+        cat: 3,
+        q: "異なる自律システム（AS）間で経路情報を交換するために使用される、EGP（外部ゲートウェイプロトコル）に分類される代表的なプロトコルはどれか。",
+        opts: ["BGP（Border Gateway Protocol）", "OSPF", "RIP", "EIGRP"],
+        ans: 0,
+        exp: "BGPはインターネット上で異なる自律システム間の経路情報を交換するために使用される、代表的なEGP（外部ゲートウェイプロトコル）です。"
+    },
+    {
+        cat: 3,
+        q: "ネットワーク層のパケットをカプセル化するデータリンク層のプロトコルとして、WAN回線でよく使用されるものはどれか。",
+        opts: ["PPP（Point-to-Point Protocol）", "STP", "ARP", "DHCP"],
+        ans: 0,
+        exp: "PPPは主にWAN上のポイントツーポイント接続で使用されるデータリンク層のプロトコルで、認証機能なども備えています。"
+    },
+    {
+        cat: 3,
+        q: "ある企業が複数の拠点をルータで接続し、各拠点間で最適な経路を自動的に学習させたい場合に導入すべきものはどれか。",
+        opts: ["動的ルーティングプロトコル（OSPFなど）", "VLANのみ", "スパニングツリーのみ", "DHCPのみ"],
+        ans: 0,
+        exp: "複数拠点間で経路変化に自動的に対応させたい場合、OSPFなどの動的ルーティングプロトコルを導入することで、経路情報の自動学習・更新が可能になります。"
+    },
+    {
+        cat: 3,
+        q: "ルータが受信したパケットの宛先IPアドレスを見て、ルーティングテーブルと照合し、適切な出力インタフェースへ転送する一連の処理を一般に何と呼ぶか。",
+        opts: ["パケット転送（ルーティング）", "フレームスイッチング", "カプセル化", "名前解決"],
+        ans: 0,
+        exp: "ルータが宛先IPアドレスを基にルーティングテーブルを参照し、適切な経路へパケットを転送する処理を「ルーティング（経路制御）」と呼びます。"
+    },
+
+    // -------------------------------------------------------------
+    // 【カテゴリ4: ネットワークサービス基礎（DNS・DHCP・NAT・ポート番号等）】 (30問)
+    // -------------------------------------------------------------
+    {
+        cat: 4,
+        q: "DNS（Domain Name System）の役割として最も適切なものはどれか。",
+        opts: [
+            "ドメイン名（例: www.example.com）をIPアドレスに変換する。",
+            "IPアドレスをMACアドレスに変換する。",
+            "端末に自動的にIPアドレスを割り当てる。",
+            "データを暗号化して送信する。"
+        ],
+        ans: 0,
+        exp: "DNSはユーザーが覚えやすいドメイン名と、実際の通信に必要なIPアドレスとを相互に変換する名前解決の仕組みです。"
+    },
+    {
+        cat: 4,
+        q: "DNSが標準で使用するポート番号はどれか。",
+        opts: ["53番", "80番", "443番", "25番"],
+        ans: 0,
+        exp: "DNSは一般的にUDP/TCPの53番ポートを使用します。"
+    },
+    {
+        cat: 4,
+        q: "DHCP（Dynamic Host Configuration Protocol）の役割として最も適切なものはどれか。",
+        opts: [
+            "ネットワークに接続した端末に対して、IPアドレスなどの設定情報を自動的に割り当てる。",
+            "ドメイン名をIPアドレスに変換する。",
+            "ファイルの転送を行う。",
+            "電子メールの送受信を行う。"
+        ],
+        ans: 0,
+        exp: "DHCPは端末が起動しネットワークに接続した際に、IPアドレス、サブネットマスク、デフォルトゲートウェイ、DNSサーバーアドレスなどを自動的に配布します。"
+    },
+    {
+        cat: 4,
+        q: "DHCPサーバーとクライアントの間で使用される代表的なポート番号の組み合わせはどれか。",
+        opts: [
+            "サーバー: 67番、クライアント: 68番",
+            "サーバー: 53番、クライアント: 53番",
+            "サーバー: 80番、クライアント: 8080番",
+            "サーバー: 21番、クライアント: 20番"
+        ],
+        ans: 0,
+        exp: "DHCPサーバーはUDP67番、クライアントはUDP68番のポートを使用して通信します。"
+    },
+    {
+        cat: 4,
+        q: "DHCPによるIPアドレス割り当ての一般的な4段階のプロセス（DORA）の正しい順序はどれか。",
+        opts: [
+            "Discover → Offer → Request → Acknowledge",
+            "Offer → Discover → Acknowledge → Request",
+            "Request → Discover → Offer → Acknowledge",
+            "Acknowledge → Offer → Discover → Request"
+        ],
+        ans: 0,
+        exp: "DHCPのプロセスは、クライアントがDiscover（発見要求）を送信し、サーバーがOffer（提案）、クライアントがRequest（要求）、サーバーがAcknowledge（確認応答）を返す「DORA」の順で進みます。"
+    },
+    {
+        cat: 4,
+        q: "NAT（Network Address Translation）の目的として最も適切なものはどれか。",
+        opts: [
+            "プライベートIPアドレスとグローバルIPアドレスを相互に変換し、限られたグローバルアドレスを有効活用する。",
+            "ドメイン名をIPアドレスに変換する。",
+            "MACアドレスを暗号化する。",
+            "VLANのタグ付けを行う。"
+        ],
+        ans: 0,
+        exp: "NATはプライベートアドレスを使用する内部ネットワークが、インターネット上のグローバルアドレスと通信できるように、アドレスを変換する技術です。"
+    },
+    {
+        cat: 4,
+        q: "1つのグローバルIPアドレスを、ポート番号を利用して複数の内部端末で共有できるようにする技術はどれか。",
+        opts: ["NAPT（PAT）", "スタティックNAT", "DNSラウンドロビン", "VLSM"],
+        ans: 0,
+        exp: "NAPT（Network Address Port Translation、PATとも呼ばれる）は、ポート番号を使うことで1つのグローバルIPアドレスを複数の内部端末で共有できるようにする技術です。家庭用ルータなどで広く使われています。"
+    },
+    {
+        cat: 4,
+        q: "スタティックNATの特徴として適切なものはどれか。",
+        opts: [
+            "1つのプライベートIPアドレスを、常に固定の1つのグローバルIPアドレスに変換する方式である。",
+            "複数のプライベートIPアドレスを1つのグローバルIPアドレスで共有する方式である。",
+            "変換規則を都度動的に決定する方式である。",
+            "ポート番号のみを変換し、IPアドレスは変換しない方式である。"
+        ],
+        ans: 0,
+        exp: "スタティックNATは特定のプライベートIPアドレスと特定のグローバルIPアドレスを1対1で固定的に対応付ける方式で、外部から常に同じアドレスでアクセスさせたいサーバーなどに使われます。"
+    },
+    {
+        cat: 4,
+        q: "Webサイトの閲覧に一般的に使用されるプロトコルのポート番号（暗号化なし）はどれか。",
+        opts: ["HTTP: 80番", "HTTP: 443番", "HTTP: 21番", "HTTP: 25番"],
+        ans: 0,
+        exp: "HTTP（暗号化なしのWeb通信）は一般的にTCPの80番ポートを使用します。"
+    },
+    {
+        cat: 4,
+        q: "暗号化されたWeb通信（HTTPS）で一般的に使用されるポート番号はどれか。",
+        opts: ["443番", "80番", "8080番", "21番"],
+        ans: 0,
+        exp: "HTTPS（SSL/TLSで暗号化されたWeb通信）は一般的にTCPの443番ポートを使用します。"
+    },
+    {
+        cat: 4,
+        q: "FTP（File Transfer Protocol）で一般的に使用される制御用・データ転送用のポート番号の組み合わせはどれか。",
+        opts: [
+            "制御: 21番、データ: 20番",
+            "制御: 20番、データ: 21番",
+            "制御: 25番、データ: 110番",
+            "制御: 22番、データ: 23番"
+        ],
+        ans: 0,
+        exp: "FTPは制御コネクションに21番、データ転送に20番のポート（アクティブモードの場合）を使用します。"
+    },
+    {
+        cat: 4,
+        q: "リモートのコンピュータに文字ベースで接続し、暗号化されずに操作を行う古典的なプロトコルとそのポート番号の組み合わせはどれか。",
+        opts: ["Telnet: 23番", "SSH: 23番", "Telnet: 22番", "HTTP: 23番"],
+        ans: 0,
+        exp: "Telnetはリモートログインを行うためのプロトコルで、23番ポートを使用しますが、通信が暗号化されないためセキュリティ上の理由からSSHへの置き換えが進んでいます。"
+    },
+    {
+        cat: 4,
+        q: "Telnetの安全な代替として広く使われている、通信を暗号化してリモートログインを行うプロトコルとそのポート番号はどれか。",
+        opts: ["SSH: 22番", "Telnet: 23番", "FTP: 21番", "SNMP: 161番"],
+        ans: 0,
+        exp: "SSH（Secure Shell）は通信を暗号化してリモートログインや操作を行うプロトコルで、一般的にTCPの22番ポートを使用します。"
+    },
+    {
+        cat: 4,
+        q: "電子メールを送信する際に一般的に使用されるプロトコルとポート番号の組み合わせはどれか。",
+        opts: ["SMTP: 25番", "POP3: 25番", "IMAP: 25番", "HTTP: 25番"],
+        ans: 0,
+        exp: "SMTP（Simple Mail Transfer Protocol）はメールの送信に使用されるプロトコルで、一般的に25番ポートを使用します。"
+    },
+    {
+        cat: 4,
+        q: "電子メールをメールサーバーから受信（ダウンロード）する際に伝統的に使用されてきたプロトコルとそのポート番号はどれか。",
+        opts: ["POP3: 110番", "SMTP: 110番", "DNS: 110番", "HTTP: 110番"],
+        ans: 0,
+        exp: "POP3（Post Office Protocol version 3）はメールサーバーからメールをダウンロードするためのプロトコルで、一般的に110番ポートを使用します。"
+    },
+    {
+        cat: 4,
+        q: "DNSの名前解決において、クライアントに代わってDNSサーバーが他のDNSサーバーに繰り返し問い合わせを行い、最終的な結果をクライアントに返す方式を何と呼ぶか。",
+        opts: ["再帰的問い合わせ（再帰クエリ）", "反復的問い合わせ（反復クエリ）", "ゾーン転送", "ラウンドロビン"],
+        ans: 0,
+        exp: "再帰的問い合わせでは、クライアントから問い合わせを受けたDNSサーバー（多くはキャッシュサーバー）が、代わりに他のサーバーへ問い合わせを繰り返し、最終結果のみをクライアントに返します。"
+    },
+    {
+        cat: 4,
+        q: "プロキシサーバーの役割として最も適切なものはどれか。",
+        opts: [
+            "クライアントに代わって外部サーバーへの通信を中継し、キャッシュやアクセス制御などを行う。",
+            "IPアドレスを自動的に割り当てる。",
+            "ドメイン名を管理する権威サーバーとして動作する。",
+            "スイッチのMACアドレステーブルを管理する。"
+        ],
+        ans: 0,
+        exp: "プロキシサーバーはクライアントとインターネット上のサーバーの間に立ち、通信を代理で中継することでキャッシュ、アクセス制御、匿名性の確保などを実現します。"
+    },
+    {
+        cat: 4,
+        q: "Well-knownポート番号の範囲として正しいものはどれか。",
+        opts: ["0～1023", "1024～49151", "49152～65535", "1～65536"],
+        ans: 0,
+        exp: "0～1023番はWell-knownポート、1024～49151番はRegisteredポート、49152～65535番はDynamic/Privateポートとして分類されます。"
+    },
+    {
+        cat: 4,
+        q: "ネットワーク機器の時刻を正確に同期させるために使用されるプロトコルはどれか。",
+        opts: ["NTP（Network Time Protocol）", "SNMP", "DHCP", "ARP"],
+        ans: 0,
+        exp: "NTPはネットワークを通じて正確な時刻情報をサーバーから取得し、機器の時刻を同期させるためのプロトコルで、一般的に123番ポートを使用します。"
+    },
+    {
+        cat: 4,
+        q: "ネットワーク機器の状態を監視・管理するために広く使用されるプロトコルはどれか。",
+        opts: ["SNMP（Simple Network Management Protocol）", "FTP", "Telnet", "ARP"],
+        ans: 0,
+        exp: "SNMPはルータやスイッチなどのネットワーク機器の状態を監視・管理するために使用されるプロトコルです。"
+    },
+    {
+        cat: 4,
+        q: "ファイアウォールの基本的な機能として最も適切なものはどれか。",
+        opts: [
+            "あらかじめ定義されたルールに基づいて、通過させる通信と遮断する通信を制御する。",
+            "IPアドレスを自動的に割り当てる。",
+            "ドメイン名をIPアドレスに変換する。",
+            "スイッチ間のループを防止する。"
+        ],
+        ans: 0,
+        exp: "ファイアウォールは送信元・宛先IPアドレスやポート番号などの条件に基づいて、通信を許可・拒否するアクセス制御を行う機器・機能です。"
+    },
+    {
+        cat: 4,
+        q: "異なるサブネットにDHCPサーバーが設置できない場合に、クライアントからのDHCP要求を該当サブネットの外にあるDHCPサーバーへ中継する機能・機器はどれか。",
+        opts: ["DHCPリレーエージェント", "DNSフォワーダ", "NATゲートウェイ", "プロキシサーバー"],
+        ans: 0,
+        exp: "DHCPリレーエージェントは、DHCPサーバーが存在しないサブネット上のクライアントからの要求を、別のサブネットにあるDHCPサーバーへ中継する機能です。"
+    },
+    {
+        cat: 4,
+        q: "DNSにおいて、ドメイン名とIPv4アドレスとの対応関係を保持するレコードの種類はどれか。",
+        opts: ["Aレコード", "MXレコード", "CNAMEレコード", "NSレコード"],
+        ans: 0,
+        exp: "Aレコードはドメイン名とIPv4アドレスとの対応関係を保持するDNSレコードです。IPv6の場合はAAAAレコードが使用されます。"
+    },
+    {
+        cat: 4,
+        q: "DNSにおいて、そのドメイン宛の電子メールを受け取るメールサーバーの情報を示すレコードの種類はどれか。",
+        opts: ["MXレコード", "Aレコード", "PTRレコード", "SOAレコード"],
+        ans: 0,
+        exp: "MX（Mail Exchange）レコードは、そのドメイン宛のメールをどのメールサーバーが受信するかを指定するDNSレコードです。"
+    },
+    {
+        cat: 4,
+        q: "URLとドメイン名の関係についての説明として適切なものはどれか。",
+        opts: [
+            "URLはプロトコルやパス情報などを含むリソースの場所全体を示し、ドメイン名はその中に含まれるサーバーの名前部分を指す。",
+            "URLとドメイン名は全く同じ意味の用語である。",
+            "ドメイン名はURLよりも広い概念であり、URL全体を含む。",
+            "URLは常にIPアドレスと同一の意味を持つ。"
+        ],
+        ans: 0,
+        exp: "URL（例: https://www.example.com/index.html）はプロトコル、ドメイン名、パスなどを含む全体のアドレスであり、ドメイン名（www.example.com）はその一部です。"
+    },
+    {
+        cat: 4,
+        q: "クライアントサーバモデルの説明として適切なものはどれか。",
+        opts: [
+            "サービスを提供する「サーバー」と、それを要求する「クライアント」という役割に分かれて通信を行う形態である。",
+            "全ての端末が対等な立場で通信を行う形態のことである。",
+            "サーバーが存在せず、クライアント同士で直接通信を行う形態のことである。",
+            "1台のコンピュータ内で完結する処理形態のことである。"
+        ],
+        ans: 0,
+        exp: "クライアントサーバモデルは、サービスを提供する側（サーバー）と要求する側（クライアント）に役割を分担して通信を行う代表的なネットワークモデルです。"
+    },
+    {
+        cat: 4,
+        q: "WebブラウザがWebサーバーにアクセスする際の一般的な流れとして適切なものはどれか。",
+        opts: [
+            "DNSでドメイン名をIPアドレスに解決した後、そのIPアドレス宛にHTTP（またはHTTPS）でリクエストを送信する。",
+            "最初にHTTPリクエストを送信し、その後にDNSで名前解決を行う。",
+            "IPアドレスを使わずドメイン名だけで直接通信を行う。",
+            "ARPだけでWebサーバーに到達する。"
+        ],
+        ans: 0,
+        exp: "WebブラウザはまずDNSによりドメイン名をIPアドレスに変換し、そのIPアドレスに対してHTTP/HTTPSのリクエストを送信して通信を行います。"
+    },
+    {
+        cat: 4,
+        q: "VPN（Virtual Private Network）の基本的な目的として適切なものはどれか。",
+        opts: [
+            "インターネットなどの公衆回線上に、暗号化などにより安全な仮想の専用回線を構築する。",
+            "LAN内のブロードキャストドメインを分割する。",
+            "IPアドレスを自動的に割り当てる。",
+            "MACアドレステーブルを管理する。"
+        ],
+        ans: 0,
+        exp: "VPNはインターネットのような公衆網を経由しつつ、暗号化技術などを用いて、あたかも専用回線のように安全な通信路を仮想的に構築する技術です。"
+    },
+    {
+        cat: 4,
+        q: "QoS（Quality of Service）の基本的な目的として適切なものはどれか。",
+        opts: [
+            "音声通信など遅延に敏感なトラフィックを優先させるなど、通信の品質を制御する。",
+            "MACアドレスを暗号化する。",
+            "IPアドレスを自動割り当てする。",
+            "VLANタグを付与する。"
+        ],
+        ans: 0,
+        exp: "QoSは限られた帯域の中で、音声通信や動画配信など遅延やジッタに敏感なトラフィックを優先的に処理するなど、通信品質を制御する仕組みです。"
+    },
+    {
+        cat: 4,
+        q: "各端末がローカルに保持し、ドメイン名とIPアドレスの対応をDNSに問い合わせる前に参照することがあるファイルはどれか。",
+        opts: ["hostsファイル", "ARPテーブル", "ルーティングテーブル", "MACアドレステーブル"],
+        ans: 0,
+        exp: "OSにはhostsファイルと呼ばれる設定ファイルがあり、ドメイン名とIPアドレスの対応を手動で登録しておくことで、DNSへの問い合わせより先に参照させることができます。"
+    }
+];
+
+// ==========================================
+// アプリケーション状態管理
+// ==========================================
+const CATEGORY_NAMES = [
+    "NW基礎（OSI・TCP/IP等）",
+    "IPアドレスとサブネット",
+    "イーサネット・スイッチング基礎",
+    "ルーティング基礎",
+    "ネットワークサービス基礎"
+];
+
+let selectedCatIndex = -1; // -1: 全シャッフル
+let currentQuizList = [];
+let currentIndex = 0;
+let userAnswers = []; // { qIndex, selectedOptIndex, isCorrect, optionsOrder }
+let isAnswered = false;
+
+// DOM要素
+const screenMenu = document.getElementById("screen-menu");
+const screenQuiz = document.getElementById("screen-quiz");
+const screenResult = document.getElementById("screen-result");
+
+// カテゴリ選択処理
+function selectCategory(catIdx, element) {
+    selectedCatIndex = catIdx;
+    document.querySelectorAll(".card-button").forEach(btn => btn.classList.remove("selected"));
+    element.classList.add("selected");
+}
+
+// 配列シャッフル関数（Fisher-Yates）
+function shuffleArray(array) {
+    const arr = [...array];
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+}
+
+// クイズ開始処理
+function startQuiz() {
+    // 1. 出題対象の抽出
+    let questions = [];
+    if (selectedCatIndex === -1) {
+        questions = [...RAW_QUESTIONS];
+        questions = shuffleArray(questions);
+    } else {
+        questions = RAW_QUESTIONS.filter(q => q.cat === selectedCatIndex);
+        questions = shuffleArray(questions);
+    }
+
+    // 2. 出題数の絞り込み
+    const qCountVal = document.querySelector('input[name="q-count"]:checked').value;
+    if (qCountVal !== "all") {
+        const count = parseInt(qCountVal, 10);
+        questions = questions.slice(0, count);
+    }
+
+    const isShuffleOpts = document.querySelector('input[name="shuffle-opts"]:checked').value === "true";
+
+    // 3. 各問題の選択肢順序決定（シャッフル設定に応じる）
+    currentQuizList = questions.map(q => {
+        let optIndices = [0, 1, 2, 3];
+        if (isShuffleOpts) {
+            optIndices = shuffleArray(optIndices);
+        }
+        return {
+            raw: q,
+            optIndices: optIndices // 表示順序 (例: [2, 0, 3, 1] のとき、表示の0番目はraw.opts[2])
+        };
+    });
+
+    currentIndex = 0;
+    userAnswers = [];
+    
+    showScreen("quiz");
+    renderQuestion();
+}
+
+// 画面切り替え
+function showScreen(screenName) {
+    screenMenu.classList.remove("active");
+    screenQuiz.classList.remove("active");
+    screenResult.classList.remove("active");
+
+    if (screenName === "menu") screenMenu.classList.add("active");
+    if (screenName === "quiz") screenQuiz.classList.add("active");
+    if (screenName === "result") screenResult.classList.add("active");
+}
+
+function showMenu() {
+    showScreen("menu");
+}
+
+// クイズ表示レンダリング
+function renderQuestion() {
+    isAnswered = false;
+    const item = currentQuizList[currentIndex];
+    const raw = item.raw;
+
+    // ヘッダー表示
+    document.getElementById("quiz-cat-badge").innerText = CATEGORY_NAMES[raw.cat];
+    document.getElementById("quiz-progress-text").innerText = `問題 ${currentIndex + 1} / ${currentQuizList.length}`;
+    const pct = ((currentIndex) / currentQuizList.length) * 100;
+    document.getElementById("quiz-progress-fill").style.width = `${pct}%`;
+
+    // 質問文
+    document.getElementById("quiz-question").innerText = `Q${currentIndex + 1}. ${raw.q}`;
+
+    // 選択肢
+    const choicesContainer = document.getElementById("quiz-choices");
+    choicesContainer.innerHTML = "";
+    
+    const prefixes = ["A", "B", "C", "D"];
+    item.optIndices.forEach((originalIdx, displayIdx) => {
+        const btn = document.createElement("button");
+        btn.className = "choice-btn";
+        btn.onclick = () => checkAnswer(displayIdx);
+        btn.innerHTML = `<span class="prefix">${prefixes[displayIdx]}.</span><span>${raw.opts[originalIdx]}</span>`;
+        choicesContainer.appendChild(btn);
+    });
+
+    // 解説・ボタン非表示リセット
+    const expBox = document.getElementById("quiz-explanation");
+    expBox.classList.remove("show");
+    document.getElementById("btn-next").style.display = "none";
+}
+
+// 解答判定処理
+function checkAnswer(displayIdx) {
+    if (isAnswered) return;
+    isAnswered = true;
+
+    const item = currentQuizList[currentIndex];
+    const raw = item.raw;
+    const selectedOriginalIdx = item.optIndices[displayIdx];
+    const isCorrect = (selectedOriginalIdx === raw.ans);
+
+    // 回答ログ保存
+    userAnswers.push({
+        item: item,
+        selectedOriginalIdx: selectedOriginalIdx,
+        isCorrect: isCorrect
+    });
+
+    // ボタンのスタイル更新
+    const choiceBtns = document.querySelectorAll(".choice-btn");
+    item.optIndices.forEach((originalIdx, dIdx) => {
+        const btn = choiceBtns[dIdx];
+        btn.disabled = true;
+        if (originalIdx === raw.ans) {
+            btn.classList.add("correct");
+        }
+        if (dIdx === displayIdx && !isCorrect) {
+            btn.classList.add("wrong");
+        }
+    });
+
+    // 解説表示
+    const expBox = document.getElementById("quiz-explanation");
+    const expTitle = document.getElementById("exp-title");
+    const expBody = document.getElementById("exp-body");
+
+    if (isCorrect) {
+        expTitle.innerText = "正解！";
+        expTitle.style.color = "var(--success)";
+    } else {
+        expTitle.innerText = "不正解...";
+        expTitle.style.color = "var(--error)";
+    }
+    expBody.innerText = raw.exp;
+    expBox.classList.add("show");
+
+    // 次へボタン表示
+    const nextBtn = document.getElementById("btn-next");
+    if (currentIndex < currentQuizList.length - 1) {
+        nextBtn.innerText = "次の問題へ";
+    } else {
+        nextBtn.innerText = "結果を確認する";
+    }
+    nextBtn.style.display = "inline-block";
+}
+
+// 次の問題へ
+function nextQuestion() {
+    if (currentIndex < currentQuizList.length - 1) {
+        currentIndex++;
+        renderQuestion();
+    } else {
+        renderResult();
+    }
+}
+
+// 結果表示
+function renderResult() {
+    showScreen("result");
+
+    const totalCount = userAnswers.length;
+    const correctCount = userAnswers.filter(a => a.isCorrect).length;
+    const pct = Math.round((correctCount / totalCount) * 100);
+
+    document.getElementById("res-score-num").innerText = correctCount;
+    document.getElementById("res-score-total").innerText = `/ ${totalCount}問 正解`;
+    document.getElementById("res-pct-text").innerText = `正答率: ${pct}%`;
+
+    let evalText = "お疲れ様でした！";
+    if (pct === 100) evalText = "素晴らしい！完璧です（NW基礎マスター級）";
+    else if (pct >= 80) evalText = "合格ライン達成！高い理解度です";
+    else if (pct >= 60) evalText = "基礎は定着しています。弱点を復習しましょう";
+    else evalText = "解説をしっかり読んで復習を重ねましょう！";
+    document.getElementById("res-eval-text").innerText = evalText;
+
+    // 分野別得点計算
+    const catScoresList = document.getElementById("cat-scores-list");
+    catScoresList.innerHTML = "";
+
+    CATEGORY_NAMES.forEach((catName, idx) => {
+        const catAnswers = userAnswers.filter(a => a.item.raw.cat === idx);
+        if (catAnswers.length > 0) {
+            const catCorrect = catAnswers.filter(a => a.isCorrect).length;
+            const catPct = Math.round((catCorrect / catAnswers.length) * 100);
+
+            const div = document.createElement("div");
+            div.className = "category-score-item";
+            div.innerHTML = `
+                <span>${catName}</span>
+                <strong>${catCorrect} / ${catAnswers.length}問 (${catPct}%)</strong>
+            `;
+            catScoresList.appendChild(div);
+        }
+    });
+
+    // 見直し用リスト作成
+    renderReviewCards("all");
+}
+
+// 結果見直しカード描画
+function renderReviewCards(filter) {
+    const container = document.getElementById("review-cards-container");
+    container.innerHTML = "";
+
+    userAnswers.forEach((ansObj, idx) => {
+        if (filter === "correct" && !ansObj.isCorrect) return;
+        if (filter === "wrong" && ansObj.isCorrect) return;
+
+        const raw = ansObj.item.raw;
+        const correctText = raw.opts[raw.ans];
+        const userText = raw.opts[ansObj.selectedOriginalIdx];
+
+        const card = document.createElement("div");
+        card.className = `review-card ${ansObj.isCorrect ? "is-correct" : "is-wrong"}`;
+        
+        card.innerHTML = `
+            <div style="font-size:0.8rem; color:var(--text-sub); margin-bottom:4px;">
+                [${CATEGORY_NAMES[raw.cat]}] Q${idx + 1}
+            </div>
+            <div class="review-q">${raw.q}</div>
+            <div class="review-ans" style="color: ${ansObj.isCorrect ? 'var(--success)' : 'var(--error)'};">
+                <strong>あなたの解答:</strong> ${userText} ${ansObj.isCorrect ? '◯' : '✕'}
+            </div>
+            ${!ansObj.isCorrect ? `<div class="review-ans" style="color: var(--success);"><strong>正解:</strong> ${correctText}</div>` : ''}
+            <div class="review-exp"><strong>解説:</strong> ${raw.exp}</div>
+        `;
+        container.appendChild(card);
+    });
+}
+
+// フィルターボタン切り替え
+function filterReview(type, btnElement) {
+    document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+    btnElement.classList.add("active");
+    renderReviewCards(type);
+}
+</script>
+</body>
+</html>
